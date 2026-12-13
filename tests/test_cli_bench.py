@@ -144,10 +144,12 @@ class CliWithFakeCore(unittest.TestCase):
 
 
 class Layout(unittest.TestCase):
-    def test_bin_aegis_executable_and_no_core_package(self):
+    def test_bin_aegis_executable_and_core_package_present(self):
+        # Integration: slice A's aegis/ core is merged, so the slice-B
+        # "must not create the package" guard no longer applies.
         self.assertTrue(os.access(ROOT / "bin" / "aegis", os.X_OK))
-        self.assertFalse((ROOT / "aegis").exists(),
-                         "slice B must not create the aegis/ package")
+        self.assertTrue((ROOT / "aegis" / "core.py").exists(),
+                        "integrated core package should be present")
 
 
 if __name__ == "__main__":

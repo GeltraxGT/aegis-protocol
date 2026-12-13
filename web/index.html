@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aegis Protocol — negotiation shield demo (research toy)</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>
   :root { color-scheme: light dark; }
   * { box-sizing: border-box; }
@@ -48,7 +49,9 @@
 <span class="sub">Labelled in-browser simulation: no real keys, no real handshake, nothing
 leaves this page. Suite sizes are <em>modelled</em> from public known figures
 (X25519 32B; ML-KEM-768 ek 1184B / ct 1088B; ML-KEM-1024 ek 1568B / ct 1568B;
-ML-DSA-65 sig 3309B; Ed25519 sig 64B) plus a modelled 128B framing allowance per flight.</span></p>
+ML-DSA-65 sig 3309B / pk 1952B; Ed25519 sig 64B / pk 32B), with the same
+accounting as the Python core (keyshares + signature + certificate public key,
+excluding record framing) so the bars match bench/results.json.</span></p>
 
 <h1>Aegis Protocol — suite negotiation shield</h1>
 <p>Watch a client and server negotiate a cipher suite. Arm the attacker to strip the

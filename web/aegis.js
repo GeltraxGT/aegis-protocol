@@ -2,32 +2,33 @@
 /* Aegis Protocol demo — labelled in-browser simulation.
    RESEARCH TOY: not cryptography. Suite sizes are modelled from public
    known figures (X25519 share 32B; ML-KEM-768 ek 1184B / ct 1088B;
-   ML-KEM-1024 ek 1568B / ct 1568B; ML-DSA-65 sig 3309B; Ed25519 sig 64B),
-   plus a modelled 128B framing allowance per flight. No real keys,
+   ML-KEM-1024 ek 1568B / ct 1568B; ML-DSA-65 sig 3309B / pk 1952B;
+   Ed25519 sig 64B / pk 32B), using the same accounting as aegis/core.py:
+   client keyshare + server keyshare + signature + certificate public key,
+   excluding record framing. No real keys,
    no real handshake, nothing leaves the browser. */
 
-var FRAMING = 128; // modelled framing bytes per flight
 
 var SUITES = [
   { id: "aegis-hybrid-1024", label: "aegis-hybrid-1024", kem: "X25519 + ML-KEM-1024",
     sig: "ML-DSA-65", strength: 5, pq: true, hybrid: true,
-    client: 32 + 1568 + FRAMING, server: 32 + 1568 + 3309 + FRAMING,
+    client: 32 + 1568, server: 32 + 1568 + 3309 + 1952,
     note: "strongest hybrid (modelled)" },
   { id: "aegis-hybrid-768", label: "aegis-hybrid-768", kem: "X25519 + ML-KEM-768",
     sig: "ML-DSA-65", strength: 4, pq: true, hybrid: true,
-    client: 32 + 1184 + FRAMING, server: 32 + 1088 + 3309 + FRAMING,
+    client: 32 + 1184, server: 32 + 1088 + 3309 + 1952,
     note: "hybrid classical + post-quantum (modelled)" },
   { id: "aegis-pq-only-768", label: "aegis-pq-only-768", kem: "ML-KEM-768 only",
     sig: "ML-DSA-65", strength: 3, pq: true, hybrid: false,
-    client: 1184 + FRAMING, server: 1088 + 3309 + FRAMING,
+    client: 1184, server: 1088 + 3309 + 1952,
     note: "post-quantum only; breaks classical interop (modelled)" },
   { id: "tls13-x25519", label: "tls13-x25519", kem: "X25519 only",
     sig: "Ed25519", strength: 2, pq: false, hybrid: false,
-    client: 32 + FRAMING, server: 32 + 64 + FRAMING,
+    client: 32, server: 32 + 64 + 32,
     note: "classical baseline model; not quantum-resistant" },
   { id: "aegis-legacy-rsa", label: "aegis-legacy-rsa", kem: "RSA-2048 (legacy)",
     sig: "RSA-2048", strength: 1, pq: false, hybrid: false,
-    client: 256 + FRAMING, server: 256 + 256 + FRAMING,
+    client: 256, server: 0 + 256 + 294,
     note: "weak legacy suite, kept only for downgrade demos (modelled)" }
 ];
 
